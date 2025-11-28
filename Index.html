@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>INAB Cupcakes</title>
+
+   
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #fff7f5;
+            color: #3b2b2f;
+        }
+
+       
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-area img {
+            height: 40px;
+            width: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 22px;
+            color: #ff4d7a;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            color: #3b2b2f;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff4d7a;
+        }
+
+        
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+
+        .hero-text {
+            flex: 1 1 320px;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: #2b1b21;
+        }
+
+        .hero-text h1 span {
+            color: #ff4d7a;
+        }
+
+        .hero-text p {
+            font-size: 16px;
+            margin-bottom: 25px;
+            color: #6c5b63;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff4d7a, #ff8aa6);
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(255, 77, 122, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #ff4d7a;
+            color: #ff4d7a;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .hero-image {
+            flex: 1 1 320px;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 370px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        /* Sections */
+        section {
+            padding: 50px 20px;
+        }
+
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h2.section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: #2b1b21;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 35px;
+            color: #7e6b74;
+            font-size: 14px;
+        }
+
+        
+        .about-box {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 25px 20px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            text-align: center;
+            line-height: 1.6;
+        }
+
+     
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 15px 18px 18px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: #7e6b74;
+            margin-bottom: 10px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: 700;
+            color: #ff4d7a;
+            font-size: 18px;
+        }
+
+       
+        .contact-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 30px;
+        }
+
+        .contact-card, .info-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+
+        .contact-card h3, .info-card h3 {
+            margin-bottom: 10px;
+        }
+
+        form input, form textarea, form select {
+            width: 100%;
+            padding: 9px 11px;
+            margin: 7px 0 14px;
+            border-radius: 10px;
+            border: 1px solid #e0ccd4;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s, box-shadow 0.2s;
+        }
+
+        form input:focus, form textarea:focus, form select:focus {
+            border-color: #ff4d7a;
+            box-shadow: 0 0 0 2px rgba(255,77,122,0.15);
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .info-line {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .info-line span {
+            font-weight: 600;
+        }
+
+        /* Map section */
+        .map-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+            background: #fff;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 320px;
+            border: 0;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 18px 10px;
+            font-size: 13px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #ff4d7a, #ff8aa6);
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding-top: 30px;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo-area">
+            
+            <img src="https://images.unsplash.com/photo-1517244683847-7456b63c5969?auto=format&fit=crop&w=200&q=80" alt="INAB Logo">
+            <div class="logo-text">INAB Cupcakes</div>
+        </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#menu">Cupcakes</a>
+            <a href="#order">Order</a>
+            <a href="#location">Location</a>
+        </nav>
+    </div>
+</header>
+
+
+<section id="home">
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Fresh, Handmade <span>Cupcakes</span> for Every Occasion</h1>
+            <p>
+                Welcome to INAB – your happy place for soft, fluffy, freshly baked cupcakes.
+                Perfect for birthdays, parties, or just treating yourself!
+            </p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">View Menu</a>
+                <a href="#order" class="btn btn-outline">Order Now</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            
+            <img src="https://images.unsplash.com/photo-1511910849309-0dffb8785146?auto=format&fit=crop&w=1000&q=80"
+                 alt="Cupcakes">
+        </div>
+    </div>
+</section>
+
+
+<section id="about">
+    <div class="section-inner">
+        <h2 class="section-title">About INAB</h2>
+        <p class="section-subtitle">Baked with love, packed with happiness.</p>
+        <div class="about-box">
+            INAB is a home-based cupcake brand that believes every bite should feel like a hug.
+            We bake in small batches using quality ingredients – real butter, fresh cream, and lots of love.
+            From classic flavors to fun seasonal specials, we’ve got a cupcake for everyone.
+        </div>
+    </div>
+</section>
+
+
+<section id="menu">
+    <div class="section-inner">
+        <h2 class="section-title">Our Cupcake Menu</h2>
+        <p class="section-subtitle">Browse our bestsellers and place your order easily.</p>
+
+        <div class="products-grid">
+
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=900&q=80"
+                     alt="Chocolate Bliss Cupcake">
+                <div class="product-info">
+                    <h3>Chocolate Bliss</h3>
+                    <p class="product-desc">
+                        Moist chocolate base with rich chocolate ganache and sprinkles.
+                    </p>
+                    <div class="product-bottom">
+                        <div class="price">₹80</div>
+                        <button class="btn btn-primary"
+                                onclick="orderCupcake('Chocolate Bliss', '₹80')">
+                            Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1599785209707-a456fc1337d1?auto=format&fit=crop&w=900&q=80"
+                     alt="Classic Vanilla Cupcake">
+                <div class="product-info">
+                    <h3>Classic Vanilla</h3>
+                    <p class="product-desc">
+                        Soft vanilla sponge topped with smooth buttercream and pearls.
+                    </p>
+                    <div class="product-bottom">
+                        <div class="price">₹70</div>
+                        <button class="btn btn-primary"
+                                onclick="orderCupcake('Classic Vanilla', '₹70')">
+                            Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80"
+                     alt="Strawberry Swirl Cupcake">
+                <div class="product-info">
+                    <h3>Strawberry Swirl</h3>
+                    <p class="product-desc">
+                        Vanilla cupcake with fresh strawberry frosting and a berry on top.
+                    </p>
+                    <div class="product-bottom">
+                        <div class="price">₹90</div>
+                        <button class="btn btn-primary"
+                                onclick="orderCupcake('Strawberry Swirl', '₹90')">
+                            Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1614707267537-4525f9f1c79f?auto=format&fit=crop&w=900&q=80"
+                     alt="Assorted Box">
+                <div class="product-info">
+                    <h3>Assorted Box (6 pcs)</h3>
+                    <p class="product-desc">
+                        Mix of our top flavors – perfect for gifting or sharing.
+                    </p>
+                    <div class="product-bottom">
+                        <div class="price">₹480</div>
+                        <button class="btn btn-primary"
+                                onclick="orderCupcake('Assorted Box (6 pcs)', '₹480')">
+                            Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section id="order">
+    <div class="section-inner">
+        <h2 class="section-title">Place Your Order</h2>
+        <p class="section-subtitle">
+            Fill the form or use the quick WhatsApp button. We’ll confirm your order shortly.
+        </p>
+
+        <div class="contact-layout">
+            
+            <div class="contact-card">
+                <h3>Order Form</h3>
+                <form onsubmit="submitOrderForm(event)">
+                    <label>Name</label>
+                    <input type="text" id="name" placeholder="Your full name" required>
+
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Your phone number" required>
+
+                    <label>Select Cupcake</label>
+                    <select id="cupcake">
+                        <option value="Chocolate Bliss (₹80)">Chocolate Bliss (₹80)</option>
+                        <option value="Classic Vanilla (₹70)">Classic Vanilla (₹70)</option>
+                        <option value="Strawberry Swirl (₹90)">Strawberry Swirl (₹90)</option>
+                        <option value="Assorted Box (6 pcs - ₹480)">Assorted Box (6 pcs - ₹480)</option>
+                    </select>
+
+                    <label>Quantity</label>
+                    <input type="number" id="quantity" min="1" value="1" required>
+
+                    <label>Preferred Date / Time</label>
+                    <input type="text" id="datetime" placeholder="e.g. 30 Nov, evening">
+
+                    <label>Additional Notes</label>
+                    <textarea id="notes" placeholder="Any flavour requests, message on box, etc."></textarea>
+
+                    <button type="submit" class="btn btn-primary" style="margin-top: 5px;">
+                        Send Order via WhatsApp
+                    </button>
+                </form>
+            </div>
+
+            
+            <div class="info-card">
+                <h3>Contact & Info</h3>
+
+                <p class="info-line"><span>Brand:</span> INAB Cupcakes</p>
+                <p class="info-line"><span>Owner:</span> INAB</p>
+                <p class="info-line"><span>Owner Phone:</span> +91 79059 89972</p>
+
+                <p class="info-line"><span>Manager:</span> Pratush Shukla</p>
+                <p class="info-line"><span>Manager Phone:</span> 9335975715</p>
+
+                <p class="info-line"><span>Location:</span> Delhi, India</p>
+
+                <p style="margin-top: 15px; font-size: 14px;">
+                    We usually need 1 day notice for orders. For urgent orders, please send a direct WhatsApp message.
+                </p>
+
+                <a href="https://wa.me/917905989972?text=Hi%20INAB%20Cupcakes!%20I%20want%20to%20order%20some%20cupcakes."
+                   target="_blank"
+                   class="btn btn-outline"
+                   style="margin-top: 15px;">
+                    Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section id="location">
+    <div class="section-inner">
+        <h2 class="section-title">Find Us</h2>
+        <p class="section-subtitle">
+            We are based in Delhi, India. Delivery available in nearby areas.
+        </p>
+        <div class="map-container">
+            
+            <iframe
+                src="https://www.google.com/maps?q=Delhi,India&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<footer>
+    ©️ 2025 INAB Cupcakes · Baked with love 🧁
+</footer>
+
+<script>
+    
+    const WHATSAPP_NUMBER = "917905989972";
+
+    function orderCupcake(name, price) {
+        const message = `Hi INAB Cupcakes!%0A%0AI would like to order:%0A• ${name} (${price})%0A%0APlease let me know the available time and payment options.`;
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+        window.open(url, "_blank");
+    }
+
+    function submitOrderForm(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const cupcake = document.getElementById('cupcake').value;
+        const quantity = document.getElementById('quantity').value;
+        const datetime = document.getElementById('datetime').value.trim();
+        const notes = document.getElementById('notes').value.trim();
+
+        let message = `Hi INAB Cupcakes!%0A%0AI would like to place an order:%0A`;
+        message += `Name: ${name}%0A`;
+        message += `Phone: ${phone}%0A`;
+        message += `Cupcake: ${cupcake}%0A`;
+        message += `Quantity: ${quantity}%0A`;
+
+        if (datetime) {
+            message += `Preferred Date/Time: ${datetime}%0A`;
+        }
+        if (notes) {
+            message += `%0ANotes: ${notes}%0A`;
+        }
+
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+        window.open(url, "_blank");
+    }
+</script>
+
+</body>
+</html>
